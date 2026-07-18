@@ -1,0 +1,896 @@
+/* ==========================================================================
+   Discovery Grammar - UI / UX Stylesheet (High School Jungle Edition)
+   Theme: Jungle Expedition & Light Adventure Mode
+   ========================================================================== */
+
+/* 1. Core Variables & Reset */
+:root {
+  --color-bg-dark: #f0f7f3;
+  --color-bg-panel: rgba(255, 255, 255, 0.85);
+  --color-border-glass: rgba(45, 106, 79, 0.18);
+  
+  /* Jungle Accent Colors (Eco Theme) */
+  --jungle-green: #2d6a4f;   /* Forest Green */
+  --jungle-dark: #1b4332;    /* Deep Forest */
+  --jungle-mint: #52b788;    /* Fresh Emerald */
+  --jungle-light: #d8f3dc;   /* Soft Sage */
+  --adventure-orange: #ff9f1c; /* Compass Orange */
+  
+  /* Success & Danger */
+  --eco-success: #4caf50;
+  --eco-danger: #e63946;
+  
+  /* Fonts */
+  --font-display: 'Orbitron', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Shadows & Glows (Optimized for Light Mode) */
+  --glow-mint: 0 0 10px rgba(82, 183, 136, 0.35), 0 0 20px rgba(82, 183, 136, 0.15);
+  --glow-orange: 0 0 12px rgba(255, 159, 28, 0.4), 0 0 20px rgba(255, 159, 28, 0.15);
+  --glow-success: 0 0 12px rgba(76, 175, 80, 0.4);
+  --glow-danger: 0 0 12px rgba(230, 57, 70, 0.4);
+  --glass-shadow: 0 8px 32px 0 rgba(27, 67, 50, 0.08);
+  
+  --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, #f0f7f3 0%, #faf8f5 50%, #eaf2ee 100%);
+  color: var(--jungle-dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+  padding: 20px 10px;
+}
+
+/* Background Canvas for Forest Leaves & Fireflies */
+#space-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 2. Glassmorphism Design System (Light Ecosystem) */
+.glass-panel {
+  background: var(--color-bg-panel);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--color-border-glass);
+  box-shadow: var(--glass-shadow);
+  border-radius: 20px;
+  position: relative;
+}
+
+.glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(82, 183, 136, 0.3), transparent);
+  border-radius: 20px 20px 0 0;
+  pointer-events: none;
+}
+
+/* 3. Main Application Layout */
+.app-container {
+  width: 100%;
+  max-width: 900px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header Area styling */
+.main-header {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.header-logo h1 {
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, var(--jungle-green), var(--adventure-orange));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(27, 67, 50, 0.1));
+}
+
+.logo-icon {
+  font-size: 2.2rem;
+  color: var(--jungle-green);
+  filter: drop-shadow(0 2px 8px rgba(45, 106, 79, 0.2));
+  animation: float 4s ease-in-out infinite;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #4a5c50;
+  max-width: 600px;
+  margin: 0 auto 16px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Total Progress Indicator */
+.total-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 500px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1px solid rgba(82, 183, 136, 0.25);
+  box-shadow: 0 4px 15px rgba(27, 67, 50, 0.04);
+}
+
+.status-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--jungle-green);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.total-progress-bar-container {
+  flex-grow: 1;
+  height: 8px;
+  background: rgba(45, 106, 79, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.total-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--jungle-green), var(--jungle-mint));
+  border-radius: 4px;
+  transition: width 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+  box-shadow: 0 0 6px var(--jungle-mint);
+}
+
+.status-value {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--jungle-green);
+  font-weight: 800;
+  min-width: 40px;
+  text-align: right;
+}
+
+/* 4. Tab Navigation with Jungle Road Progress */
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.tab-btn {
+  background: var(--color-bg-panel);
+  border: 1px solid var(--color-border-glass);
+  border-radius: 16px;
+  padding: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #556b5c;
+  font-weight: 600;
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.tab-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(82, 183, 136, 0.08) 0%, transparent 70%);
+  opacity: 0;
+  transition: var(--transition-normal);
+}
+
+.tab-btn:hover {
+  border-color: rgba(45, 106, 79, 0.4);
+  color: var(--jungle-dark);
+  transform: translateY(-2px);
+}
+
+.tab-btn:hover::before {
+  opacity: 1;
+}
+
+.tab-btn.active {
+  border-color: var(--jungle-green);
+  background: rgba(82, 183, 136, 0.1);
+  color: var(--jungle-dark);
+  box-shadow: 0 4px 15px rgba(45, 106, 79, 0.06);
+}
+
+.tab-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tab-title i {
+  font-size: 1rem;
+}
+
+.tab-btn.active .tab-title i {
+  color: var(--jungle-green);
+}
+
+/* Hiking Road Track inside Tab Button */
+.tab-progress-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.space-path {
+  flex-grow: 1;
+  height: 4px;
+  background: rgba(45, 106, 79, 0.08);
+  border-radius: 2px;
+  position: relative;
+  overflow: visible;
+}
+
+.space-path::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #d8f3dc, var(--jungle-mint));
+  opacity: 0.5;
+  border-radius: 2px;
+}
+
+.ship-icon {
+  position: absolute;
+  top: -6px;
+  font-size: 0.85rem;
+  color: var(--adventure-orange);
+  text-shadow: 0 1px 3px rgba(255, 159, 28, 0.3);
+  transition: left 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  will-change: left;
+}
+
+.tab-btn.active .ship-icon {
+  color: var(--jungle-green);
+  text-shadow: 0 1px 3px rgba(45, 106, 79, 0.3);
+}
+
+.tab-ratio {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: #718878;
+  min-width: 25px;
+}
+
+.tab-btn.active .tab-ratio {
+  color: var(--jungle-green);
+  font-weight: 700;
+}
+
+/* 5. Game Board Area */
+.game-board {
+  padding: 24px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Mission Indicator & Translate Section */
+.board-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.level-indicator {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(82, 183, 136, 0.12);
+  border: 1px solid rgba(82, 183, 136, 0.25);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--jungle-green);
+  letter-spacing: 1px;
+}
+
+.korean-sentence-box {
+  background: rgba(45, 106, 79, 0.02);
+  border-left: 4px solid var(--adventure-orange);
+  padding: 16px 20px;
+  border-radius: 0 16px 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.trans-icon {
+  font-size: 1.5rem;
+  color: var(--adventure-orange);
+}
+
+.korean-sentence-box h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--jungle-dark);
+}
+
+/* 6. Sentence Builder Zone (Placed words) */
+.sentence-builder-zone {
+  background: rgba(255, 255, 255, 0.6);
+  border: 2px dashed rgba(45, 106, 79, 0.2);
+  border-radius: 16px;
+  min-height: 100px;
+  padding: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  transition: var(--transition-normal);
+}
+
+.sentence-builder-zone.correct {
+  border-color: var(--eco-success);
+  background: rgba(76, 175, 80, 0.05);
+}
+
+.sentence-builder-zone.wrong {
+  border-color: var(--eco-danger);
+  background: rgba(230, 57, 70, 0.05);
+  animation: shake 0.45s ease-in-out;
+}
+
+.empty-state-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.85rem;
+  color: #6c8272;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  width: 90%;
+  justify-content: center;
+  font-weight: 500;
+}
+
+/* 7. Word Cards (Shuffled deck & placed states) */
+.word-pool-deck {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(45, 106, 79, 0.08);
+  border-radius: 16px;
+  min-height: 120px;
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 10px;
+}
+
+.word-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f6faf7 100%);
+  border: 1px solid rgba(45, 106, 79, 0.15);
+  color: var(--jungle-dark);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(27, 67, 50, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.word-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--jungle-mint);
+  box-shadow: var(--glow-mint);
+  background: linear-gradient(135deg, #ffffff 0%, #eefbf4 100%);
+}
+
+.word-card:active {
+  transform: translateY(-1px);
+}
+
+/* Highlight Chunk styling (Amber / Gold Accent for important elements) */
+.word-card.highlight {
+  border-color: rgba(255, 159, 28, 0.35);
+  background: linear-gradient(135deg, #fffbf2 0%, #fff3db 100%);
+}
+
+.word-card.highlight:hover {
+  border-color: var(--adventure-orange);
+  box-shadow: var(--glow-orange);
+  background: linear-gradient(135deg, #fffbf2 0%, #ffe9c4 100%);
+}
+
+/* When placed in active board */
+.sentence-builder-zone .word-card {
+  animation: scaleIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Disabled placeholder card inside the deck */
+.word-card.disabled {
+  opacity: 0.15;
+  cursor: not-allowed;
+  pointer-events: none;
+  border-color: transparent !important;
+  background: rgba(27, 67, 50, 0.03) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* 8. Controls and Action buttons */
+.control-actions {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 2fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.btn {
+  font-family: var(--font-body);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: var(--transition-normal);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-hint {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(45, 106, 79, 0.15);
+  color: #4a5c50;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.btn-hint:hover {
+  background: rgba(255, 159, 28, 0.08);
+  border-color: var(--adventure-orange);
+  color: var(--adventure-orange);
+}
+
+.btn-reset {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(45, 106, 79, 0.15);
+  color: #4a5c50;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.btn-reset:hover {
+  background: #f1f7f4;
+  border-color: var(--jungle-green);
+  color: var(--jungle-green);
+}
+
+.btn-check {
+  background: linear-gradient(135deg, var(--jungle-green), var(--jungle-dark));
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(45, 106, 79, 0.2);
+}
+
+.btn-check:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(45, 106, 79, 0.35);
+  filter: brightness(1.05);
+}
+
+.btn-check:disabled {
+  background: #e2ebd9;
+  color: #8fa093;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 9. Feedback Banner (Light styled) */
+.feedback-banner {
+  background: #e8f5e9;
+  border: 1px solid var(--eco-success);
+  box-shadow: 0 4px 20px rgba(76, 175, 80, 0.12);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: slideUp 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.feedback-banner.hidden {
+  display: none;
+}
+
+.banner-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.success-icon {
+  font-size: 2.2rem;
+  color: var(--eco-success);
+  filter: drop-shadow(0 0 2px rgba(76, 175, 80, 0.2));
+}
+
+.feedback-banner h3 {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--jungle-green);
+}
+
+.feedback-banner p {
+  font-size: 0.9rem;
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+.btn-next {
+  background: linear-gradient(135deg, var(--jungle-green), #1b4332);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(45, 106, 79, 0.15);
+  margin-top: 6px;
+}
+
+.btn-next:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 15px rgba(45, 106, 79, 0.25);
+}
+
+/* 10. Modal Hint Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 67, 50, 0.4);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 520px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: #ffffff;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(45, 106, 79, 0.1);
+  padding-bottom: 12px;
+}
+
+.modal-header h3 {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--jungle-green);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: #7a9382;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: var(--jungle-dark);
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hint-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hint-section h4 {
+  font-size: 0.85rem;
+  color: #4a5c50;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hint-formula {
+  background: #f4faf6;
+  border: 1px solid rgba(82, 183, 136, 0.25);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--jungle-green);
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.hint-vocabulary {
+  background: #fffcf5;
+  border: 1px solid rgba(255, 159, 28, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  color: #9c640c;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.hint-explanation {
+  background: #f8faf8;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: #3b4e41;
+  line-height: 1.6;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-close {
+  background: #f1f7f4;
+  border: 1px solid rgba(45, 106, 79, 0.15);
+  color: var(--jungle-green);
+  padding: 8px 20px;
+}
+
+.btn-close:hover {
+  background: var(--jungle-green);
+  color: #ffffff;
+}
+
+/* 11. Keyframes & Animations */
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(3deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@keyframes scaleIn {
+  0% { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-scale {
+  animation: scaleIn 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 12. Responsive Design (Mobile First & Adaptive) */
+@media (max-width: 768px) {
+  body {
+    padding: 10px 6px;
+  }
+  
+  .app-container {
+    gap: 16px;
+  }
+  
+  .header-logo h1 {
+    font-size: 1.8rem;
+  }
+  
+  .logo-icon {
+    font-size: 1.8rem;
+  }
+  
+  .subtitle {
+    font-size: 0.85rem;
+  }
+  
+  .category-tabs {
+    gap: 8px;
+  }
+  
+  .tab-btn {
+    padding: 8px 6px;
+    border-radius: 12px;
+  }
+  
+  .tab-title {
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+  
+  .tab-title i {
+    font-size: 0.85rem;
+  }
+  
+  .tab-ratio {
+    font-size: 0.7rem;
+  }
+  
+  .game-board {
+    padding: 16px;
+    min-height: auto;
+    gap: 16px;
+  }
+  
+  .korean-sentence-box {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  
+  .korean-sentence-box h2 {
+    font-size: 1.05rem;
+  }
+  
+  .trans-icon {
+    font-size: 1.2rem;
+  }
+  
+  .sentence-builder-zone {
+    min-height: 80px;
+    padding: 10px;
+    gap: 8px;
+  }
+  
+  .word-pool-deck {
+    min-height: 90px;
+    padding: 10px;
+    gap: 8px;
+  }
+  
+  .word-card {
+    font-size: 0.88rem;
+    padding: 8px 12px;
+    border-radius: 10px;
+  }
+  
+  .control-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .btn-check {
+    grid-column: span 2;
+  }
+  
+  .btn {
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+  
+  .modal-content {
+    padding: 16px;
+  }
+  
+  .modal-header h3 {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .category-tabs {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  
+  .tab-btn {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+  }
+  
+  .tab-progress-wrapper {
+    width: 60%;
+    margin-top: 0;
+  }
+  
+  .control-actions {
+    grid-template-columns: 1fr;
+  }
+  
+  .btn-check {
+    grid-column: span 1;
+  }
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="영문법 정글 탐험(Discovery Grammar) - 고등학교 1학년 고급 수준의 관계대명사, 관계부사, 관계대명사 대용어(유사관계사/복합관계사) 문장 배열 게임입니다.">
+  <meta name="keywords" content="고등영어, 영문법, 관계대명사, 관계부사, 유사관계대명사, 복합관계대명사, 문장배열, 정글탐험, Discovery Grammar">
+  <meta name="author" content="Antigravity Studio">
+  <title>Discovery Grammar: 관계사 정글 탐험</title>
+  
+  <!-- Google Fonts: Orbitron (Sci-fi accent) & Plus Jakarta Sans (General text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas for Jungle Leaf Twirl & Firefly Effects -->
+  <canvas id="space-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- Header Area -->
+    <header class="main-header">
+      <div class="header-logo">
+        <i class="fa-solid fa-compass logo-icon"></i>
+        <h1>DISCOVERY GRAMMAR</h1>
+      </div>
+      <p class="subtitle">정글의 수풀 속에 흩어진 언어의 단서들을 모아 올바른 관계사 문장을 조립하고, 미지의 구역을 개척하세요!</p>
+      
+      <!-- Total Progress Tracker -->
+      <div class="total-status">
+        <div class="status-label">전체 정글 개척률</div>
+        <div class="total-progress-bar-container">
+          <div class="total-progress-fill" id="total-progress-fill" style="width: 0%;"></div>
+        </div>
+        <span class="status-value" id="total-progress-percent">0%</span>
+      </div>
+    </header>
+
+    <!-- Main Navigation / Category Tabs -->
+    <nav class="category-tabs">
+      <button class="tab-btn active" data-category="relative-clauses" id="tab-rel">
+        <span class="tab-title"><i class="fa-solid fa-link"></i> 관계대명사</span>
+        <div class="tab-progress-wrapper">
+          <div class="space-path">
+            <i class="fa-solid fa-person-hiking ship-icon" id="ship-rel" style="left: 0%;"></i>
+          </div>
+          <span class="tab-ratio" id="ratio-rel">0/5</span>
+        </div>
+      </button>
+      
+      <button class="tab-btn" data-category="subjunctive-past" id="tab-sub">
+        <span class="tab-title"><i class="fa-solid fa-circle-nodes"></i> 관계부사</span>
+        <div class="tab-progress-wrapper">
+          <div class="space-path">
+            <i class="fa-solid fa-person-hiking ship-icon" id="ship-sub" style="left: 0%;"></i>
+          </div>
+          <span class="tab-ratio" id="ratio-sub">0/5</span>
+        </div>
+      </button>
+      
+      <button class="tab-btn" data-category="five-sentence-types" id="tab-five">
+        <span class="tab-title"><i class="fa-solid fa-code-merge"></i> 관계대명사 대용어</span>
+        <div class="tab-progress-wrapper">
+          <div class="space-path">
+            <i class="fa-solid fa-person-hiking ship-icon" id="ship-five" style="left: 0%;"></i>
+          </div>
+          <span class="tab-ratio" id="ratio-five">0/5</span>
+        </div>
+      </button>
+    </nav>
+
+    <!-- Main Game Board -->
+    <main class="game-board glass-panel">
+      <!-- Top Section: Sentence display & Level indicator -->
+      <div class="board-header">
+        <div class="level-indicator">
+          <span>EXPEDITION</span>
+          <span class="current-level" id="current-question-num">1 / 5</span>
+        </div>
+        <div class="korean-sentence-box">
+          <i class="fa-solid fa-language trans-icon"></i>
+          <h2 id="korean-sentence">여기에 한국어 단서가 로드됩니다.</h2>
+        </div>
+      </div>
+
+      <!-- Center Section: Selected words (Sentence slots) -->
+      <div class="sentence-builder-zone" id="sentence-builder-zone">
+        <div class="empty-state-text" id="empty-state-text">
+          <i class="fa-solid fa-hand-pointer"></i>
+          아래 단어 조각을 클릭하여 알맞은 순서로 문장을 조립하세요.
+        </div>
+        <!-- Placed word buttons will appear here -->
+      </div>
+
+      <!-- Bottom Section: Shuffled words deck -->
+      <div class="word-pool-deck" id="word-pool-deck">
+        <!-- Mixed word buttons will render here -->
+      </div>
+
+      <!-- Control Bar -->
+      <div class="control-actions">
+        <button class="btn btn-hint" id="btn-hint" aria-label="힌트 보기">
+          <i class="fa-solid fa-compass"></i> 나침반 힌트
+        </button>
+        <button class="btn btn-reset" id="btn-reset" aria-label="입력 초기화">
+          <i class="fa-solid fa-arrow-rotate-left"></i> 탐험 리셋
+        </button>
+        <button class="btn btn-check" id="btn-check" aria-label="정답 확인" disabled>
+          <i class="fa-solid fa-circle-check"></i> 정답 확인
+        </button>
+      </div>
+    </main>
+
+    <!-- Reward / Next Level Banner (Initially hidden) -->
+    <div class="feedback-banner hidden" id="feedback-banner">
+      <div class="banner-content">
+        <i class="fa-solid fa-square-check success-icon"></i>
+        <h3 id="feedback-title">정글 개척 성공!</h3>
+        <p id="feedback-message">문장이 완벽히 결합되었습니다. 다음 유적으로 전진하세요.</p>
+        <button class="btn btn-next" id="btn-next">
+          다음 정글 개척 <i class="fa-solid fa-circle-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hint Dialog (Modal) -->
+  <div class="modal-overlay hidden" id="hint-modal">
+    <div class="modal-content glass-panel animate-scale">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-map"></i> 탐험 지도 힌트</h3>
+        <button class="close-btn" id="close-modal" aria-label="모달 닫기">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="hint-section">
+          <h4><i class="fa-solid fa-leaf"></i> 문장 구조 공식</h4>
+          <p class="hint-formula" id="hint-formula">S + V + O + OC</p>
+        </div>
+        <div class="hint-section">
+          <h4><i class="fa-solid fa-backpack"></i> 탐험 단어장</h4>
+          <p class="hint-vocabulary" id="hint-vocab">words and meanings...</p>
+        </div>
+        <div class="hint-section">
+          <h4><i class="fa-solid fa-helmet-safety"></i> 탐험 대장 의견</h4>
+          <p class="hint-explanation" id="hint-desc">설명이 여기에 나타납니다.</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-close" id="btn-hint-close">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Execution -->
+  <script src="app.js"></script>
+</body>
+</html>
